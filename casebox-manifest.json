@@ -1,0 +1,14 @@
+{
+  "name": "CaseBox",
+  "short_name": "CaseBox",
+  "description": "HPB radiology teaching case library · reading log · follow-up",
+  "start_url": "./CaseBox.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15131c",
+  "theme_color": "#b69cff",
+  "lang": "en",
+  "icons": [
+    { "src": "casebox-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

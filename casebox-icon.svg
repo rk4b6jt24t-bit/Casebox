@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="88" fill="#1d1a28"/>
+  <!-- Subtle scan lines — radiology motif -->
+  <rect x="72" y="148" width="368" height="2" rx="1" fill="#332c47"/>
+  <rect x="72" y="200" width="368" height="2" rx="1" fill="#332c47"/>
+  <rect x="72" y="252" width="368" height="2" rx="1" fill="#332c47"/>
+  <rect x="72" y="304" width="368" height="2" rx="1" fill="#332c47"/>
+  <rect x="72" y="356" width="368" height="2" rx="1" fill="#332c47"/>
+  <!-- CB lettering -->
+  <text x="256" y="330"
+        font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+        font-weight="700"
+        font-size="210"
+        fill="#b69cff"
+        text-anchor="middle"
+        letter-spacing="-6">CB</text>
+  <!-- Brand dot -->
+  <circle cx="396" cy="108" r="32" fill="#b69cff"/>
+  <circle cx="396" cy="108" r="20" fill="#15131c" opacity="0.4"/>
+</svg>
