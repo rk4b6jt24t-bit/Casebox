@@ -20,22 +20,38 @@
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --head:60px;
+    --surface-2:#2a2640; --surface-3:#332c4d; --surface-input:#1a1727; --on-accent:#1a1622;
+  }
+  body.light{
+    --bg:#f5f3f9; --panel:#ffffff; --panel2:#ece9f4; --line:#ddd8ea; --line2:#cabfe0;
+    --ink:#211d2e; --muted:#5d5676; --faint:#867ea1;
+    --lilac:#6f4fd0; --lilac-dim:#7d63c8; --amber:#a9750f;
+    --ok:#2e9e5b; --warn:#a9750f; --bad:#cf4566;
+    --surface-2:#ece9f5; --surface-3:#ddd6ef; --surface-input:#f3f1f9; --on-accent:#ffffff;
+  }
+  /* the image viewer stays dark in both themes (medical images belong on black) */
+  body.light .stage{
+    --bg:#15131c; --panel:#1d1a28; --panel2:#241f33; --line:#332c47; --line2:#403653;
+    --ink:#e9e6f2; --muted:#9d96b5; --faint:#6f6889;
+    --lilac:#b69cff; --lilac-dim:#8d77d6; --amber:#ffd166;
+    --ok:#5fd28a; --warn:#e8b667; --bad:#f0768a;
+    --surface-2:#2a2640; --surface-3:#332c4d; --surface-input:#1a1727; --on-accent:#1a1622;
   }
   *{box-sizing:border-box}
   html{font-size:17px}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.45;font-size:1rem}
-  button{font-family:var(--sans);font-size:.85rem;font-weight:550;cursor:pointer;background:#2a2640;color:var(--lilac);
+  button{font-family:var(--sans);font-size:.85rem;font-weight:550;cursor:pointer;background:var(--surface-2);color:var(--lilac);
     border:1px solid var(--line);border-radius:8px;padding:8px 14px;transition:background .12s}
-  button:hover{background:#332c4d}
+  button:hover{background:var(--surface-3)}
   button:disabled{opacity:.4;cursor:not-allowed}
-  button.primary{background:var(--lilac);color:#1a1622;border-color:transparent}
+  button.primary{background:var(--lilac);color:var(--on-accent);border-color:transparent}
   button.primary:hover{background:#c4aeff}
   button.ghost{background:transparent}
   button.danger{color:var(--bad);border-color:#5e2e39}
   button.danger:hover{background:#371a22}
   button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
-  input,textarea,select{font-family:var(--sans);font-size:.86rem;background:#1a1727;color:var(--ink);
+  input,textarea,select{font-family:var(--sans);font-size:.86rem;background:var(--surface-input);color:var(--ink);
     border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
   textarea{resize:vertical;min-height:60px;line-height:1.5}
   label.fl{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 4px}
@@ -47,10 +63,10 @@
   header .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--lilac);box-shadow:0 0 10px var(--lilac)}
   header .lib{font-size:.78rem;color:var(--muted);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   header .grow{flex:1}
-  .modtabs{display:flex;gap:4px;background:#1a1727;border:1px solid var(--line);border-radius:9px;padding:3px}
+  .modtabs{display:flex;gap:4px;background:var(--surface-input);border:1px solid var(--line);border-radius:9px;padding:3px}
   .modtabs button{background:transparent;border:none;color:var(--muted);padding:6px 14px;border-radius:7px}
-  .modtabs button.on{background:var(--lilac);color:#1a1622}
-  .modtabs button:hover:not(.on){background:#2a2640;color:var(--ink)}
+  .modtabs button.on{background:var(--lilac);color:var(--on-accent)}
+  .modtabs button:hover:not(.on){background:var(--surface-2);color:var(--ink)}
 
   .module{display:none} .module.active{display:block}
   .view{display:none;height:calc(100vh - var(--head))}
@@ -71,13 +87,13 @@
   .card .sub{font-size:.74rem;color:var(--muted);font-family:var(--mono)}
   .card .dx{font-size:.8rem;color:var(--lilac-dim);margin-top:5px;min-height:1.1em}
   .card .foot{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
-  .tagchip{font-size:.66rem;background:#2a2640;color:var(--muted);padding:2px 7px;border-radius:5px;font-family:var(--mono)}
+  .tagchip{font-size:.66rem;background:var(--surface-2);color:var(--muted);padding:2px 7px;border-radius:5px;font-family:var(--mono)}
   .diff{margin-left:auto;color:var(--warn);letter-spacing:1px;font-size:.7rem}
   .empty{padding:60px 20px;text-align:center;color:var(--faint)}
   .empty h3{color:var(--muted);font-weight:600}
-  .vtoggle{display:flex;gap:3px;background:#1a1727;border:1px solid var(--line);border-radius:9px;padding:3px}
+  .vtoggle{display:flex;gap:3px;background:var(--surface-input);border:1px solid var(--line);border-radius:9px;padding:3px}
   .vtoggle button{background:transparent;border:none;color:var(--muted);padding:6px 11px;border-radius:7px;font-size:.95rem}
-  .vtoggle button.on{background:var(--lilac);color:#1a1622}
+  .vtoggle button.on{background:var(--lilac);color:var(--on-accent)}
   .list{display:flex;flex-direction:column;padding:8px 16px 18px;overflow-x:auto}
   .listhead{display:grid;grid-template-columns:minmax(260px,1fr) 110px 200px 90px 110px;gap:12px;padding:8px 12px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line2);position:sticky;top:0;background:var(--bg)}
   .listrow{display:grid;grid-template-columns:minmax(260px,1fr) 110px 200px 90px 110px;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -101,7 +117,7 @@
   .pat-sec h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
   .bar{display:grid;grid-template-columns:180px 1fr 40px;gap:10px;align-items:center;margin-bottom:6px;font-size:.82rem}
   .bar>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bar .track{background:#1a1727;border-radius:5px;height:18px;overflow:hidden}
+  .bar .track{background:var(--surface-input);border-radius:5px;height:18px;overflow:hidden}
   .bar .fill{height:100%;background:linear-gradient(90deg,var(--lilac-dim),var(--lilac));border-radius:5px}
   .bar .n{font-family:var(--mono);font-size:.76rem;color:var(--muted);text-align:right}
 
@@ -114,15 +130,20 @@
   .splitter:hover,.splitter.dragging{background:var(--lilac-dim)}
   .splitter::before{content:'';position:absolute;top:0;bottom:0;left:-4px;right:-4px}
   .panel-reopen{position:absolute;top:50%;right:0;transform:translateY(-50%);z-index:6;display:none;writing-mode:vertical-rl;
-    padding:16px 7px;border-radius:9px 0 0 9px;background:#2a2640;border:1px solid var(--line);border-right:none;color:var(--lilac);font-size:.76rem;letter-spacing:.06em}
-  .panel-reopen:hover{background:#332c4d}
+    padding:16px 7px;border-radius:9px 0 0 9px;background:var(--surface-2);border:1px solid var(--line);border-right:none;color:var(--lilac);font-size:.76rem;letter-spacing:.06em}
+  .panel-reopen:hover{background:var(--surface-3)}
   #caseView.collapsed .panel-reopen{display:block}
   .fhead .pt{margin-left:auto;padding:5px 11px;font-size:.95rem;line-height:1}
   .stage{background:#000;position:relative;display:flex;flex-direction:column;min-width:0}
-  .seriesbar{display:flex;gap:6px;padding:8px 10px;background:#0c0b12;border-bottom:1px solid var(--line);overflow-x:auto}
+  .seriesbar{display:flex;gap:0;padding:6px 8px;background:#0c0b12;border-bottom:1px solid var(--line);overflow-x:auto}
   .seriesbar.hidden{display:none}
-  .seriesbar .sbtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;background:#1a1727;border:1px solid var(--line);border-radius:8px;cursor:pointer;width:86px}
-  .seriesbar .sbtn.on{border-color:var(--lilac);background:#241f33}
+  .studyblock{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;padding:2px 12px}
+  .studyblock.multi{border-right:1px solid var(--line2)}
+  .studyblock.multi:last-child{border-right:none}
+  .studyhdr{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;color:var(--lilac-dim);padding:2px 2px 0;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  .studyrow{display:flex;gap:6px}
+  .seriesbar .sbtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;background:var(--surface-input);border:1px solid var(--line);border-radius:8px;cursor:pointer;width:86px}
+  .seriesbar .sbtn.on{border-color:var(--lilac);background:var(--panel2)}
   .seriesbar .sbtn:hover{border-color:var(--lilac-dim)}
   .seriesbar .sbtn img{width:76px;height:58px;object-fit:contain;background:#000;border-radius:4px;display:block}
   .seriesbar .sbtn span{font-size:.62rem;color:var(--muted);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -140,10 +161,10 @@
   .vptools{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#0c0b12;border-top:1px solid var(--line);flex-wrap:wrap}
   .vptools .sep{width:1px;height:22px;background:var(--line);margin:0 3px}
   .vptools button{padding:6px 10px;font-size:.78rem}
-  .vptools button.on{background:var(--lilac);color:#1a1622}
+  .vptools button.on{background:var(--lilac);color:var(--on-accent)}
   .presets{display:flex;gap:4px;flex-wrap:wrap}
   .presets button{padding:5px 9px;font-size:.74rem}
-  #layoutBtns button.on,#toolBtns button.on{background:var(--lilac);color:#1a1622}
+  #layoutBtns button.on,#toolBtns button.on{background:var(--lilac);color:var(--on-accent)}
 
   .form{background:var(--panel);border-left:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
   .fhead{position:sticky;top:0;background:var(--panel2);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:8px;align-items:center;z-index:5}
@@ -152,22 +173,22 @@
   .fld{margin-bottom:14px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .orgchips,.collchips{display:flex;flex-wrap:wrap;gap:6px}
-  .orgchips button,.collchips button{padding:6px 11px;font-size:.8rem;background:#1a1727;border:1px solid var(--line);color:var(--muted);border-radius:7px}
-  .orgchips button.on,.collchips button.on{background:#241f33;border-color:var(--lilac-dim);color:var(--ink)}
+  .orgchips button,.collchips button{padding:6px 11px;font-size:.8rem;background:var(--surface-input);border:1px solid var(--line);color:var(--muted);border-radius:7px}
+  .orgchips button.on,.collchips button.on{background:var(--panel2);border-color:var(--lilac-dim);color:var(--ink)}
   .difchips{display:flex;gap:6px}
   .difchips button{flex:1;padding:7px 0;font-size:.8rem}
-  .difchips button.on{background:var(--lilac);color:#1a1622}
+  .difchips button.on{background:var(--lilac);color:var(--on-accent)}
   .ddx-row{display:flex;gap:6px;margin-bottom:6px}
   .ddx-row input{flex:1}
   .ddx-row button{padding:6px 10px}
   .tagedit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:6px;min-height:38px}
-  .tagedit .tagchip{display:inline-flex;align-items:center;gap:5px;background:#332c4d;color:var(--ink)}
+  .tagedit .tagchip{display:inline-flex;align-items:center;gap:5px;background:var(--surface-3);color:var(--ink)}
   .tagedit .tagchip b{cursor:pointer;color:var(--faint)}
   .tagedit input{border:none;outline:none;flex:1;min-width:80px;padding:2px;background:transparent}
   .fsave{position:sticky;bottom:0;background:var(--panel2);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:8px}
   .fsave .grow{flex:1}
-  .linkchip{font-size:.68rem;background:#2a2640;color:var(--lilac);padding:3px 8px;border-radius:5px;cursor:pointer;display:inline-block}
-  .linkchip:hover{background:#332c4d}
+  .linkchip{font-size:.68rem;background:var(--surface-2);color:var(--lilac);padding:3px 8px;border-radius:5px;cursor:pointer;display:inline-block}
+  .linkchip:hover{background:var(--surface-3)}
 
   /* quiz panel */
   #quizPanel{display:none;flex-direction:column;height:100%}
@@ -195,9 +216,9 @@
   .presentBar .pTitle{color:#fff;font-weight:600;max-width:50vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .presentBar button{padding:10px 16px}
 
-  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#241f33;border:1px solid var(--line2);color:var(--ink);padding:11px 18px;border-radius:10px;font-size:.85rem;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:80vw}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:11px 18px;border-radius:10px;font-size:.85rem;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:80vw}
   .toast.bad{border-color:#5e2e39;color:#ffd0d8} .toast.ok{border-color:#2e5b42}
-  .banner{background:#241f33;border-bottom:1px solid var(--line);padding:10px 16px;font-size:.82rem;color:var(--muted)}
+  .banner{background:var(--panel2);border-bottom:1px solid var(--line);padding:10px 16px;font-size:.82rem;color:var(--muted)}
   .banner.bad{background:#2a1820;border-color:#5e2e39;color:#ffd0d8}
 
   dialog{border:1px solid var(--line2);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;max-width:440px}
@@ -211,8 +232,8 @@
   #logView{height:calc(100vh - var(--head));display:flex;flex-direction:column}
   .lognav{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .lognav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:7px 14px}
-  .lognav button.on{background:#2a2640;border-color:var(--line);color:var(--ink)}
-  .lognav .pill{font-family:var(--mono);font-size:.66rem;background:var(--warn);color:#1a1622;border-radius:20px;padding:1px 7px;margin-left:6px}
+  .lognav button.on{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+  .lognav .pill{font-family:var(--mono);font-size:.66rem;background:var(--warn);color:var(--on-accent);border-radius:20px;padding:1px 7px;margin-left:6px}
   .lognav .pill.lilac{background:var(--lilac)}
   .logbody{flex:1;overflow:auto;padding:18px 16px}
   .logbody.center{max-width:760px;margin:0 auto;width:100%}
@@ -230,9 +251,9 @@
   .lc-actions{display:flex;gap:6px;align-items:center;margin-top:10px}
   .lc-actions button{padding:5px 10px;font-size:.76rem}
   .chkgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .chk{display:flex;align-items:center;gap:7px;background:#1a1727;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:.82rem;cursor:pointer}
-  .chk input{width:auto} .chk.on{border-color:var(--lilac-dim);background:#241f33}
-  .sevrow{display:flex;gap:6px} .sevrow button{flex:1} .sevrow button.on{background:var(--lilac);color:#1a1622}
+  .chk{display:flex;align-items:center;gap:7px;background:var(--surface-input);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:.82rem;cursor:pointer}
+  .chk input{width:auto} .chk.on{border-color:var(--lilac-dim);background:var(--panel2)}
+  .sevrow{display:flex;gap:6px} .sevrow button{flex:1} .sevrow button.on{background:var(--lilac);color:var(--on-accent)}
   .recall{max-width:640px;margin:24px auto}
   .recall .prompt{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px}
   .recall .reveal{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
@@ -249,7 +270,7 @@
   .futable td.dim{color:var(--faint)}
   .futable input,.futable select{border:1px solid transparent;background:transparent;padding:6px 8px;border-radius:6px}
   .futable input:hover,.futable select:hover{border-color:var(--line)}
-  .futable input:focus,.futable select:focus{background:#1a1727;border-color:var(--lilac-dim)}
+  .futable input:focus,.futable select:focus{background:var(--surface-input);border-color:var(--lilac-dim)}
   .futable tr.resolved{opacity:.5}
   .futable td:nth-child(2){min-width:240px}
   .futable td:last-child{width:36px;text-align:center}
@@ -262,6 +283,7 @@
 </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem('casebox-theme')==='light')document.body.classList.add('light');}catch(e){}</script>
 
 <script id="dicomParserLib">/*! dicom-parser - 1.8.12 - 2023-02-20 | (c) 2017 Chris Hafey | https://github.com/cornerstonejs/dicomParser */
 !function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t(require("zlib")):"function"==typeof define&&define.amd?define("dicom-parser",["zlib"],t):"object"==typeof exports?exports["dicom-parser"]=t(require("zlib")):e.dicomParser=t(e.zlib)}(this,function(r){return a=[function(e,t){e.exports=r},function(e,t,s){"use strict";s.r(t),s.d(t,"isStringVr",function(){return d}),s.d(t,"isPrivateTag",function(){return f}),s.d(t,"parsePN",function(){return a}),s.d(t,"parseTM",function(){return n}),s.d(t,"parseDA",function(){return o}),s.d(t,"explicitElementToString",function(){return l}),s.d(t,"explicitDataSetToJS",function(){return u}),s.d(t,"createJPEGBasicOffsetTable",function(){return p}),s.d(t,"parseDicomDataSetExplicit",function(){return q}),s.d(t,"parseDicomDataSetImplicit",function(){return T}),s.d(t,"readFixedString",function(){return b}),s.d(t,"alloc",function(){return k}),s.d(t,"version",function(){return L}),s.d(t,"bigEndianByteArrayParser",function(){return N}),s.d(t,"ByteStream",function(){return J}),s.d(t,"sharedCopy",function(){return j}),s.d(t,"DataSet",function(){return w}),s.d(t,"findAndSetUNElementLength",function(){return y}),s.d(t,"findEndOfEncapsulatedElement",function(){return g}),s.d(t,"findItemDelimitationItemAndSetElementLength",function(){return x}),s.d(t,"littleEndianByteArrayParser",function(){return M}),s.d(t,"parseDicom",function(){return V}),s.d(t,"readDicomElementExplicit",function(){return B}),s.d(t,"readDicomElementImplicit",function(){return A}),s.d(t,"readEncapsulatedImageFrame",function(){return W}),s.d(t,"readEncapsulatedPixelData",function(){return K}),s.d(t,"readEncapsulatedPixelDataFromFragments",function(){return _}),s.d(t,"readPart10Header",function(){return G}),s.d(t,"readSequenceItemsExplicit",function(){return I}),s.d(t,"readSequenceItemsImplicit",function(){return F}),s.d(t,"readSequenceItem",function(){return S}),s.d(t,"readTag",function(){return h});var r={AE:!0,AS:!0,AT:!1,CS:!0,DA:!0,DS:!0,DT:!0,FL:!1,FD:!1,IS:!0,LO:!0,LT:!0,OB:!1,OD:!1,OF:!1,OW:!1,PN:!0,SH:!0,SL:!1,SQ:!1,SS:!1,ST:!0,TM:!0,UI:!0,UL:!1,UN:void 0,UR:!0,US:!1,UT:!0},d=function(e){return r[e]},f=function(e){e=parseInt(e[4],16);if(isNaN(e))throw"dicomParser.isPrivateTag: cannot parse last character of group";return e%2==1},a=function(e){if(void 0!==e){e=e.split("^");return{familyName:e[0],givenName:e[1],middleName:e[2],prefix:e[3],suffix:e[4]}}};function n(e,t){if(2<=e.length){var r=parseInt(e.substring(0,2),10),a=4<=e.length?parseInt(e.substring(2,4),10):void 0,n=6<=e.length?parseInt(e.substring(4,6),10):void 0,i=8<=e.length?e.substring(7,13):void 0,i=i?parseInt(i,10)*Math.pow(10,6-i.length):void 0;if(t&&(isNaN(r)||void 0!==a&&isNaN(a)||void 0!==n&&isNaN(n)||void 0!==i&&isNaN(i)||r<0||23<r||a&&(a<0||59<a)||n&&(n<0||59<n)||i&&(i<0||999999<i)))throw"invalid TM '".concat(e,"'");return{hours:r,minutes:a,seconds:n,fractionalSeconds:i}}if(t)throw"invalid TM '".concat(e,"'")}function i(e,t,r){return!isNaN(r)&&(0<t&&t<=12&&0<e&&e<=function(e,t){switch(e){case 2:return t%4==0&&t%100||t%400==0?29:28;case 9:case 4:case 6:case 11:return 30;default:return 31}}(t,r))}function o(e,t){if(e&&8===e.length){var r=parseInt(e.substring(0,4),10),a=parseInt(e.substring(4,6),10),n=parseInt(e.substring(6,8),10);if(t&&!0!==i(n,a,r))throw"invalid DA '".concat(e,"'");return{year:r,month:a,day:n}}if(t)throw"invalid DA '".concat(e,"'")}function l(n,e){if(void 0===n||void 0===e)throw"dicomParser.explicitElementToString: missing required parameters";if(void 0===e.vr)throw"dicomParser.explicitElementToString: cannot convert implicit element to string";var t,r=e.vr,i=e.tag;function a(e,t){for(var r="",a=0;a<e;a++)0!==a&&(r+="/"),r+=t.call(n,i,a).toString();return r}if(!0===d(r))t=n.string(i);else{if("AT"===r){var o=n.uint32(i);return void 0===o?void 0:"x".concat((o=o<0?4294967295+o+1:o).toString(16).toUpperCase())}"US"===r?t=a(e.length/2,n.uint16):"SS"===r?t=a(e.length/2,n.int16):"UL"===r?t=a(e.length/4,n.uint32):"SL"===r?t=a(e.length/4,n.int32):"FD"===r?t=a(e.length/8,n.double):"FL"===r&&(t=a(e.length/4,n.float))}return t}function u(e,t){if(void 0===e)throw"dicomParser.explicitDataSetToJS: missing required parameter dataSet";t=t||{omitPrivateAttibutes:!0,maxElementLength:128};var r,a={};for(r in e.elements){var n=e.elements[r];if(!0!==t.omitPrivateAttibutes||!f(r))if(n.items){for(var i=[],o=0;o<n.items.length;o++)i.push(u(n.items[o].dataSet,t));a[r]=i}else{var s=void 0;n.length<t.maxElementLength&&(s=l(e,n)),a[r]=void 0!==s?s:{dataOffset:n.dataOffset,length:n.length}}}return a}function c(e,t){return 255===e.byteArray[t]&&217===e.byteArray[t+1]}function m(e,t,r){for(var a,n,i=r;i<t.fragments.length;i++)if(a=e,n=i,n=t.fragments[n],!(!c(a,n.position+n.length-2)&&!c(a,n.position+n.length-3)))return i}function p(e,t,r){if(void 0===e)throw"dicomParser.createJPEGBasicOffsetTable: missing required parameter dataSet";if(void 0===t)throw"dicomParser.createJPEGBasicOffsetTable: missing required parameter pixelDataElement";if("x7fe00010"!==t.tag)throw"dicomParser.createJPEGBasicOffsetTable: parameter 'pixelDataElement' refers to non pixel data tag (expected tag = x7fe00010'";if(!0!==t.encapsulatedPixelData)throw"dicomParser.createJPEGBasicOffsetTable: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(!0!==t.hadUndefinedLength)throw"dicomParser.createJPEGBasicOffsetTable: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(void 0===t.basicOffsetTable)throw"dicomParser.createJPEGBasicOffsetTable: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(void 0===t.fragments)throw"dicomParser.createJPEGBasicOffsetTable: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(t.fragments.length<=0)throw"dicomParser.createJPEGBasicOffsetTable: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(r&&r.length<=0)throw"dicomParser.createJPEGBasicOffsetTable: parameter 'fragments' must not be zero length";r=r||t.fragments;for(var a=[],n=0;;){a.push(t.fragments[n].offset);var i=m(e,t,n);if(void 0===i||i===t.fragments.length-1)return a;n=i+1}}function h(e){if(void 0===e)throw"dicomParser.readTag: missing required parameter 'byteStream'";var t=256*e.readUint16()*256,e=e.readUint16();return"x".concat("00000000".concat((t+e).toString(16)).substr(-8))}function g(e,t,r){if(void 0===e)throw"dicomParser.findEndOfEncapsulatedElement: missing required parameter 'byteStream'";if(void 0===t)throw"dicomParser.findEndOfEncapsulatedElement: missing required parameter 'element'";if(t.encapsulatedPixelData=!0,t.basicOffsetTable=[],t.fragments=[],"xfffee000"!==h(e))throw"dicomParser.findEndOfEncapsulatedElement: basic offset table not found";for(var a=e.readUint32()/4,n=0;n<a;n++){var i=e.readUint32();t.basicOffsetTable.push(i)}for(var o=e.position;e.position<e.byteArray.length;){var s=h(e),d=e.readUint32();if("xfffee0dd"===s)return e.seek(d),void(t.length=e.position-t.dataOffset);if("xfffee000"!==s)return r&&r.push("unexpected tag ".concat(s," while searching for end of pixel data element with undefined length")),d>e.byteArray.length-e.position&&(d=e.byteArray.length-e.position),t.fragments.push({offset:e.position-o-8,position:e.position,length:d}),e.seek(d),void(t.length=e.position-t.dataOffset);t.fragments.push({offset:e.position-o-8,position:e.position,length:d}),e.seek(d)}r&&r.push("pixel data element ".concat(t.tag," missing sequence delimiter tag xfffee0dd"))}function y(e,t){if(void 0===e)throw"dicomParser.findAndSetUNElementLength: missing required parameter 'byteStream'";for(var r=e.byteArray.length-8;e.position<=r;)if(65534===e.readUint16()){var a=e.readUint16();if(57565===a)return 0!==e.readUint32()&&e.warnings("encountered non zero length following item delimiter at position ".concat(e.position-4," while reading element of undefined length with tag ").concat(t.tag)),void(t.length=e.position-t.dataOffset)}t.length=e.byteArray.length-t.dataOffset,e.seek(e.byteArray.length-e.position)}function b(e,t,r){if(r<0)throw"dicomParser.readFixedString - length cannot be less than 0";if(t+r>e.length)throw"dicomParser.readFixedString: attempt to read past end of buffer";for(var a,n="",i=0;i<r;i++){if(0===(a=e[t+i]))return t+=r,n;n+=String.fromCharCode(a)}return n}function v(e,t){for(var r=0;r<t.length;r++){var a=t[r];a.enumerable=a.enumerable||!1,a.configurable=!0,"value"in a&&(a.writable=!0),Object.defineProperty(e,a.key,a)}}function P(e,t){return void 0!==e.parser?e.parser:t}var w=function(){function a(e,t,r){!function(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}(this,a),this.byteArrayParser=e,this.byteArray=t,this.elements=r}var e,t,r;return e=a,(t=[{key:"uint16",value:function(e,t){e=this.elements[e];if(t=void 0!==t?t:0,e&&0!==e.length)return P(e,this.byteArrayParser).readUint16(this.byteArray,e.dataOffset+2*t)}},{key:"int16",value:function(e,t){e=this.elements[e];if(t=void 0!==t?t:0,e&&0!==e.length)return P(e,this.byteArrayParser).readInt16(this.byteArray,e.dataOffset+2*t)}},{key:"uint32",value:function(e,t){e=this.elements[e];if(t=void 0!==t?t:0,e&&0!==e.length)return P(e,this.byteArrayParser).readUint32(this.byteArray,e.dataOffset+4*t)}},{key:"int32",value:function(e,t){e=this.elements[e];if(t=void 0!==t?t:0,e&&0!==e.length)return P(e,this.byteArrayParser).readInt32(this.byteArray,e.dataOffset+4*t)}},{key:"float",value:function(e,t){e=this.elements[e];if(t=void 0!==t?t:0,e&&0!==e.length)return P(e,this.byteArrayParser).readFloat(this.byteArray,e.dataOffset+4*t)}},{key:"double",value:function(e,t){e=this.elements[e];if(t=void 0!==t?t:0,e&&0!==e.length)return P(e,this.byteArrayParser).readDouble(this.byteArray,e.dataOffset+8*t)}},{key:"numStringValues",value:function(e){e=this.elements[e];if(e&&0<e.length){e=b(this.byteArray,e.dataOffset,e.length).match(/\\/g);return null===e?1:e.length+1}}},{key:"string",value:function(e,t){e=this.elements[e];if(e&&e.Value)return e.Value;if(e&&0<e.length){e=b(this.byteArray,e.dataOffset,e.length);return 0<=t?e.split("\\")[t].trim():e.trim()}}},{key:"text",value:function(e,t){e=this.elements[e];if(e&&0<e.length){e=b(this.byteArray,e.dataOffset,e.length);return 0<=t?e.split("\\")[t].replace(/ +$/,""):e.replace(/ +$/,"")}}},{key:"floatString",value:function(e,t){var r=this.elements[e];if(r&&0<r.length){t=this.string(e,t=void 0!==t?t:0);if(void 0!==t)return parseFloat(t)}}},{key:"intString",value:function(e,t){var r=this.elements[e];if(r&&0<r.length){t=this.string(e,t=void 0!==t?t:0);if(void 0!==t)return parseInt(t)}}},{key:"attributeTag",value:function(e){var t=this.elements[e];if(t&&4===t.length){var r=P(t,this.byteArrayParser).readUint16,e=this.byteArray,t=t.dataOffset;return"x".concat("00000000".concat((256*r(e,t)*256+r(e,t+2)).toString(16)).substr(-8))}}}])&&v(e.prototype,t),r&&v(e,r),Object.defineProperty(e,"prototype",{writable:!1}),a}();function x(e,t){if(void 0===e)throw"dicomParser.readDicomElementImplicit: missing required parameter 'byteStream'";for(var r=e.byteArray.length-8;e.position<=r;)if(65534===e.readUint16()){var a=e.readUint16();if(57357===a)return 0!==e.readUint32()&&e.warnings("encountered non zero length following item delimiter at position ".concat(e.position-4," while reading element of undefined length with tag ").concat(t.tag)),void(t.length=e.position-t.dataOffset)}t.length=e.byteArray.length-t.dataOffset,e.seek(e.byteArray.length-e.position)}var E=function(e,t){if(void 0!==e.vr)return"SQ"===e.vr;if(t.position+4<=t.byteArray.length){e=h(t);return t.seek(-4),"xfffee000"===e||"xfffee0dd"===e}return t.warnings.push("eof encountered before finding sequence item tag or sequence delimiter tag in peeking to determine VR"),!1};function A(e,t,r){if(void 0===e)throw"dicomParser.readDicomElementImplicit: missing required parameter 'byteStream'";var a=h(e),a={tag:a,vr:void 0!==r?r(a):void 0,length:e.readUint32(),dataOffset:e.position};return 4294967295===a.length&&(a.hadUndefinedLength=!0),a.tag===t||(!E(a,e)||f(a.tag)&&!a.hadUndefinedLength?a.hadUndefinedLength?x(e,a):e.seek(a.length):(F(e,a,r),f(a.tag)&&(a.items=void 0))),a}function S(e){if(void 0===e)throw"dicomParser.readSequenceItem: missing required parameter 'byteStream'";var t={tag:h(e),length:e.readUint32(),dataOffset:e.position};if("xfffee000"!==t.tag)throw"dicomParser.readSequenceItem: item tag (FFFE,E000) not found at offset ".concat(e.position);return t}function D(e,t){var r=S(e);return 4294967295===r.length?(r.hadUndefinedLength=!0,r.dataSet=function(e,t){for(var r={};e.position<e.byteArray.length;){var a=A(e,void 0,t);if("xfffee00d"===(r[a.tag]=a).tag)return new w(e.byteArrayParser,e.byteArray,r)}return e.warnings.push("eof encountered before finding sequence item delimiter in sequence item of undefined length"),new w(e.byteArrayParser,e.byteArray,r)}(e,t),r.length=e.position-r.dataOffset):(r.dataSet=new w(e.byteArrayParser,e.byteArray,{}),T(r.dataSet,e,e.position+r.length,{vrCallback:t})),r}function F(e,t,r){if(void 0===e)throw"dicomParser.readSequenceItemsImplicit: missing required parameter 'byteStream'";if(void 0===t)throw"dicomParser.readSequenceItemsImplicit: missing required parameter 'element'";t.items=[],(4294967295===t.length?function(e,t,r){for(;e.position+4<=e.byteArray.length;){var a=h(e);if(e.seek(-4),"xfffee0dd"===a)return t.length=e.position-t.dataOffset,e.seek(8);a=D(e,r);t.items.push(a)}e.warnings.push("eof encountered before finding sequence delimiter in sequence of undefined length"),t.length=e.byteArray.length-t.dataOffset}:function(e,t,r){for(var a=t.dataOffset+t.length;e.position<a;){var n=D(e,r);t.items.push(n)}})(e,t,r)}function O(e,t){var r=S(e);return 4294967295===r.length?(r.hadUndefinedLength=!0,r.dataSet=function(e,t){for(var r={};e.position<e.byteArray.length;){var a=B(e,t);if("xfffee00d"===(r[a.tag]=a).tag)return new w(e.byteArrayParser,e.byteArray,r)}return t.push("eof encountered before finding item delimiter tag while reading sequence item of undefined length"),new w(e.byteArrayParser,e.byteArray,r)}(e,t),r.length=e.position-r.dataOffset):(r.dataSet=new w(e.byteArrayParser,e.byteArray,{}),q(r.dataSet,e,e.position+r.length)),r}function I(e,t,r){if(void 0===e)throw"dicomParser.readSequenceItemsExplicit: missing required parameter 'byteStream'";if(void 0===t)throw"dicomParser.readSequenceItemsExplicit: missing required parameter 'element'";t.items=[],(4294967295===t.length?function(e,t,r){for(;e.position+4<=e.byteArray.length;){var a=h(e);if(e.seek(-4),"xfffee0dd"===a)return t.length=e.position-t.dataOffset,e.seek(8);a=O(e,r);t.items.push(a)}r.push("eof encountered before finding sequence delimitation tag while reading sequence of undefined length"),t.length=e.position-t.dataOffset}:function(e,t,r){for(var a=t.dataOffset+t.length;e.position<a;){var n=O(e,r);t.items.push(n)}})(e,t,r)}var U=function(e){return"OB"===e||"OD"===e||"OL"===e||"OW"===e||"SQ"===e||"OF"===e||"UC"===e||"UR"===e||"UT"===e||"UN"===e?4:2};function B(e,t,r){if(void 0===e)throw"dicomParser.readDicomElementExplicit: missing required parameter 'byteStream'";var a={tag:h(e),vr:e.readFixedString(2)};return 2===U(a.vr)?a.length=e.readUint16():(e.seek(2),a.length=e.readUint32()),a.dataOffset=e.position,4294967295===a.length&&(a.hadUndefinedLength=!0),a.tag===r||("SQ"===a.vr?I(e,a,t):4294967295===a.length?"x7fe00010"===a.tag?g(e,a,t):("UN"===a.vr?F:x)(e,a):e.seek(a.length)),a}function q(e,t,r){var a=3<arguments.length&&void 0!==arguments[3]?arguments[3]:{};if(r=void 0===r?t.byteArray.length:r,void 0===t)throw"dicomParser.parseDicomDataSetExplicit: missing required parameter 'byteStream'";if(r<t.position||r>t.byteArray.length)throw"dicomParser.parseDicomDataSetExplicit: invalid value for parameter 'maxP osition'";for(var n=e.elements;t.position<r;){var i=B(t,e.warnings,a.untilTag);if((n[i.tag]=i).tag===a.untilTag)return}if(t.position>r)throw"dicomParser:parseDicomDataSetExplicit: buffer overrun"}function T(e,t,r){var a=3<arguments.length&&void 0!==arguments[3]?arguments[3]:{};if(r=void 0===r?e.byteArray.length:r,void 0===t)throw"dicomParser.parseDicomDataSetImplicit: missing required parameter 'byteStream'";if(r<t.position||r>t.byteArray.length)throw"dicomParser.parseDicomDataSetImplicit: invalid value for parameter 'maxPosition'";for(var n=e.elements;t.position<r;){var i=A(t,a.untilTag,a.vrCallback);if((n[i.tag]=i).tag===a.untilTag)return}}function k(e,t){if("undefined"!=typeof Buffer&&e instanceof Buffer)return Buffer.alloc(t);if(e instanceof Uint8Array)return new Uint8Array(t);throw"dicomParser.alloc: unknown type for byteArray"}var L="1.8.12",N={readUint16:function(e,t){if(t<0)throw"bigEndianByteArrayParser.readUint16: position cannot be less than 0";if(t+2>e.length)throw"bigEndianByteArrayParser.readUint16: attempt to read past end of buffer";return(e[t]<<8)+e[t+1]},readInt16:function(e,t){if(t<0)throw"bigEndianByteArrayParser.readInt16: position cannot be less than 0";if(t+2>e.length)throw"bigEndianByteArrayParser.readInt16: attempt to read past end of buffer";t=(e[t]<<8)+e[t+1];return t=32768&t?t-65535-1:t},readUint32:function(e,t){if(t<0)throw"bigEndianByteArrayParser.readUint32: position cannot be less than 0";if(t+4>e.length)throw"bigEndianByteArrayParser.readUint32: attempt to read past end of buffer";return 256*(256*(256*e[t]+e[t+1])+e[t+2])+e[t+3]},readInt32:function(e,t){if(t<0)throw"bigEndianByteArrayParser.readInt32: position cannot be less than 0";if(t+4>e.length)throw"bigEndianByteArrayParser.readInt32: attempt to read past end of buffer";return(e[t]<<24)+(e[t+1]<<16)+(e[t+2]<<8)+e[t+3]},readFloat:function(e,t){if(t<0)throw"bigEndianByteArrayParser.readFloat: position cannot be less than 0";if(t+4>e.length)throw"bigEndianByteArrayParser.readFloat: attempt to read past end of buffer";var r=new Uint8Array(4);return r[3]=e[t],r[2]=e[t+1],r[1]=e[t+2],r[0]=e[t+3],new Float32Array(r.buffer)[0]},readDouble:function(e,t){if(t<0)throw"bigEndianByteArrayParser.readDouble: position cannot be less than 0";if(t+8>e.length)throw"bigEndianByteArrayParser.readDouble: attempt to read past end of buffer";var r=new Uint8Array(8);return r[7]=e[t],r[6]=e[t+1],r[5]=e[t+2],r[4]=e[t+3],r[3]=e[t+4],r[2]=e[t+5],r[1]=e[t+6],r[0]=e[t+7],new Float64Array(r.buffer)[0]}};function j(e,t,r){if("undefined"!=typeof Buffer&&e instanceof Buffer)return e.slice(t,t+r);if(e instanceof Uint8Array)return new Uint8Array(e.buffer,e.byteOffset+t,r);throw"dicomParser.from: unknown type for byteArray"}function C(e,t){for(var r=0;r<t.length;r++){var a=t[r];a.enumerable=a.enumerable||!1,a.configurable=!0,"value"in a&&(a.writable=!0),Object.defineProperty(e,a.key,a)}}var J=function(){function a(e,t,r){if(!function(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}(this,a),void 0===e)throw"dicomParser.ByteStream: missing required parameter 'byteArrayParser'";if(void 0===t)throw"dicomParser.ByteStream: missing required parameter 'byteArray'";if(t instanceof Uint8Array==!1&&("undefined"==typeof Buffer||t instanceof Buffer==!1))throw"dicomParser.ByteStream: parameter byteArray is not of type Uint8Array or Buffer";if(r<0)throw"dicomParser.ByteStream: parameter 'position' cannot be less than 0";if(r>=t.length)throw"dicomParser.ByteStream: parameter 'position' cannot be greater than or equal to 'byteArray' length";this.byteArrayParser=e,this.byteArray=t,this.position=r||0,this.warnings=[]}var e,t,r;return e=a,(t=[{key:"seek",value:function(e){if(this.position+e<0)throw"dicomParser.ByteStream.prototype.seek: cannot seek to position < 0";this.position+=e}},{key:"readByteStream",value:function(e){if(this.position+e>this.byteArray.length)throw"dicomParser.ByteStream.prototype.readByteStream: readByteStream - buffer overread";var t=j(this.byteArray,this.position,e);return this.position+=e,new a(this.byteArrayParser,t)}},{key:"getSize",value:function(){return this.byteArray.length}},{key:"readUint16",value:function(){var e=this.byteArrayParser.readUint16(this.byteArray,this.position);return this.position+=2,e}},{key:"readUint32",value:function(){var e=this.byteArrayParser.readUint32(this.byteArray,this.position);return this.position+=4,e}},{key:"readFixedString",value:function(e){var t=b(this.byteArray,this.position,e);return this.position+=e,t}}])&&C(e.prototype,t),r&&C(e,r),Object.defineProperty(e,"prototype",{writable:!1}),a}(),M={readUint16:function(e,t){if(t<0)throw"littleEndianByteArrayParser.readUint16: position cannot be less than 0";if(t+2>e.length)throw"littleEndianByteArrayParser.readUint16: attempt to read past end of buffer";return e[t]+256*e[t+1]},readInt16:function(e,t){if(t<0)throw"littleEndianByteArrayParser.readInt16: position cannot be less than 0";if(t+2>e.length)throw"littleEndianByteArrayParser.readInt16: attempt to read past end of buffer";t=e[t]+(e[t+1]<<8);return t=32768&t?t-65535-1:t},readUint32:function(e,t){if(t<0)throw"littleEndianByteArrayParser.readUint32: position cannot be less than 0";if(t+4>e.length)throw"littleEndianByteArrayParser.readUint32: attempt to read past end of buffer";return e[t]+256*e[t+1]+256*e[t+2]*256+256*e[t+3]*256*256},readInt32:function(e,t){if(t<0)throw"littleEndianByteArrayParser.readInt32: position cannot be less than 0";if(t+4>e.length)throw"littleEndianByteArrayParser.readInt32: attempt to read past end of buffer";return e[t]+(e[t+1]<<8)+(e[t+2]<<16)+(e[t+3]<<24)},readFloat:function(e,t){if(t<0)throw"littleEndianByteArrayParser.readFloat: position cannot be less than 0";if(t+4>e.length)throw"littleEndianByteArrayParser.readFloat: attempt to read past end of buffer";var r=new Uint8Array(4);return r[0]=e[t],r[1]=e[t+1],r[2]=e[t+2],r[3]=e[t+3],new Float32Array(r.buffer)[0]},readDouble:function(e,t){if(t<0)throw"littleEndianByteArrayParser.readDouble: position cannot be less than 0";if(t+8>e.length)throw"littleEndianByteArrayParser.readDouble: attempt to read past end of buffer";var r=new Uint8Array(8);return r[0]=e[t],r[1]=e[t+1],r[2]=e[t+2],r[3]=e[t+3],r[4]=e[t+4],r[5]=e[t+5],r[6]=e[t+6],r[7]=e[t+7],new Float64Array(r.buffer)[0]}};function G(e){var i=1<arguments.length&&void 0!==arguments[1]?arguments[1]:{};if(void 0===e)throw"dicomParser.readPart10Header: missing required parameter 'byteArray'";var o=i.TransferSyntaxUID,s=new J(M,e);return function(){var e=function(){if(s.getSize()<=132&&o)return!1;if(s.seek(128),"DICM"===s.readFixedString(4))return!0;if(!(i||{}).TransferSyntaxUID)throw"dicomParser.readPart10Header: DICM prefix not found at location 132 - this is not a valid DICOM P10 file.";return s.seek(0),!1}(),t=[],r={};if(!e)return s.position=0,{elements:{x00020010:{tag:"x00020010",vr:"UI",Value:o}},warnings:t};for(;s.position<s.byteArray.length;){var a=s.position,n=B(s,t);if("x0002ffff"<n.tag){s.position=a;break}n.parser=M,r[n.tag]=n}return(e=new w(s.byteArrayParser,s.byteArray,r)).warnings=s.warnings,e.position=s.position,e}()}var z="1.2.840.10008.1.2.2";function V(i){var o=1<arguments.length&&void 0!==arguments[1]?arguments[1]:{};if(void 0===i)throw new Error("dicomParser.parseDicom: missing required parameter 'byteArray'");var e,a=function(e){if(void 0===e.elements.x00020010)throw new Error("dicomParser.parseDicom: missing required meta header attribute 0002,0010");e=e.elements.x00020010;return e&&e.Value||b(i,e.dataOffset,e.length)};function t(t){var e=a(t),r="1.2.840.10008.1.2"!==e,e=function(e,t){var r="[object process]"===Object.prototype.toString.call("undefined"!=typeof process?process:0);if("1.2.840.10008.1.2.1.99"!==e)return new J(e===z?N:M,i,t);if(o&&o.inflater){e=o.inflater(i,t);return new J(M,e,0)}if(!0==r){var a=s(0),n=j(i,t,i.length-t),a=a.inflateRawSync(n),n=k(i,a.length+t);return i.copy(n,0,0,t),a.copy(n,t),new J(M,n,0)}if("undefined"==typeof pako)throw"dicomParser.parseDicom: no inflater available to handle deflate transfer syntax";return a=i.slice(t),n=pako.inflateRaw(a),(a=k(i,n.length+t)).set(i.slice(0,t),0),a.set(n,t),new J(M,a,0)}(e,t.position),t=new w(e.byteArrayParser,e.byteArray,{});t.warnings=e.warnings;try{(r?q:T)(t,e,e.byteArray.length,o)}catch(e){throw{exception:e,dataSet:t}}return t}return function(e,t){for(var r in e.elements)e.elements.hasOwnProperty(r)&&(t.elements[r]=e.elements[r]);return void 0!==e.warnings&&(t.warnings=e.warnings.concat(t.warnings)),t}(e=G(i,o),t(e))}var R=function(e,t,r){for(var a=0,n=t;n<t+r;n++)a+=e[n].length;return a};function _(e,t,r,a,n){if(n=n||t.fragments,void 0===e)throw"dicomParser.readEncapsulatedPixelDataFromFragments: missing required parameter 'dataSet'";if(void 0===t)throw"dicomParser.readEncapsulatedPixelDataFromFragments: missing required parameter 'pixelDataElement'";if(void 0===r)throw"dicomParser.readEncapsulatedPixelDataFromFragments: missing required parameter 'startFragmentIndex'";if(void 0===(a=a||1))throw"dicomParser.readEncapsulatedPixelDataFromFragments: missing required parameter 'numFragments'";if("x7fe00010"!==t.tag)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'pixelDataElement' refers to non pixel data tag (expected tag = x7fe00010";if(!0!==t.encapsulatedPixelData)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(!0!==t.hadUndefinedLength)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(void 0===t.basicOffsetTable)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(void 0===t.fragments)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(t.fragments.length<=0)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(r<0)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'startFragmentIndex' must be >= 0";if(r>=t.fragments.length)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'startFragmentIndex' must be < number of fragments";if(a<1)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'numFragments' must be > 0";if(r+a>t.fragments.length)throw"dicomParser.readEncapsulatedPixelDataFromFragments: parameter 'startFragment' + 'numFragments' < number of fragments";var i=new J(e.byteArrayParser,e.byteArray,t.dataOffset),t=S(i);if("xfffee000"!==t.tag)throw"dicomParser.readEncapsulatedPixelData: missing basic offset table xfffee000";i.seek(t.length);var o=i.position;if(1===a)return j(i.byteArray,o+n[r].offset+8,n[r].length);for(var t=R(n,r,a),s=k(i.byteArray,t),d=0,f=r;f<r+a;f++)for(var l=o+n[f].offset+8,u=0;u<n[f].length;u++)s[d++]=i.byteArray[l++];return s}var H=function(e,t){for(var r=0;r<e.length;r++)if(e[r].offset===t)return r},Q=function(e,t,r,a){if(e===t.length-1)return r.length-a;for(var n=t[e+1],i=a+1;i<r.length;i++)if(r[i].offset===n)return i-a;throw"dicomParser.calculateNumberOfFragmentsForFrame: could not find fragment with offset matching basic offset table"};function W(e,t,r,a,n){if(a=a||t.basicOffsetTable,n=n||t.fragments,void 0===e)throw"dicomParser.readEncapsulatedImageFrame: missing required parameter 'dataSet'";if(void 0===t)throw"dicomParser.readEncapsulatedImageFrame: missing required parameter 'pixelDataElement'";if(void 0===r)throw"dicomParser.readEncapsulatedImageFrame: missing required parameter 'frameIndex'";if(void 0===a)throw"dicomParser.readEncapsulatedImageFrame: parameter 'pixelDataElement' does not have basicOffsetTable";if("x7fe00010"!==t.tag)throw"dicomParser.readEncapsulatedImageFrame: parameter 'pixelDataElement' refers to non pixel data tag (expected tag = x7fe00010)";if(!0!==t.encapsulatedPixelData)throw"dicomParser.readEncapsulatedImageFrame: parameter 'pixelDataElement' refers to pixel data element that does not have encapsulated pixel data";if(!0!==t.hadUndefinedLength)throw"dicomParser.readEncapsulatedImageFrame: parameter 'pixelDataElement' refers to pixel data element that does not have undefined length";if(void 0===t.fragments)throw"dicomParser.readEncapsulatedImageFrame: parameter 'pixelDataElement' refers to pixel data element that does not have fragments";if(0===a.length)throw"dicomParser.readEncapsulatedImageFrame: basicOffsetTable has zero entries";if(r<0)throw"dicomParser.readEncapsulatedImageFrame: parameter 'frameIndex' must be >= 0";if(r>=a.length)throw"dicomParser.readEncapsulatedImageFrame: parameter 'frameIndex' must be < basicOffsetTable.length";var i=a[r],i=H(n,i);if(void 0===i)throw"dicomParser.readEncapsulatedImageFrame: unable to find fragment that matches basic offset table entry";return _(e,t,i,Q(r,a,n,i),n)}var $=!1;function K(e,t,r){if($||($=!0,console&&console.log&&console.log("WARNING: dicomParser.readEncapsulatedPixelData() has been deprecated")),void 0===e)throw"dicomParser.readEncapsulatedPixelData: missing required parameter 'dataSet'";if(void 0===t)throw"dicomParser.readEncapsulatedPixelData: missing required parameter 'element'";if(void 0===r)throw"dicomParser.readEncapsulatedPixelData: missing required parameter 'frame'";if("x7fe00010"!==t.tag)throw"dicomParser.readEncapsulatedPixelData: parameter 'element' refers to non pixel data tag (expected tag = x7fe00010)";if(!0!==t.encapsulatedPixelData)throw"dicomParser.readEncapsulatedPixelData: parameter 'element' refers to pixel data element that does not have encapsulated pixel data";if(!0!==t.hadUndefinedLength)throw"dicomParser.readEncapsulatedPixelData: parameter 'element' refers to pixel data element that does not have encapsulated pixel data";if(void 0===t.basicOffsetTable)throw"dicomParser.readEncapsulatedPixelData: parameter 'element' refers to pixel data element that does not have encapsulated pixel data";if(void 0===t.fragments)throw"dicomParser.readEncapsulatedPixelData: parameter 'element' refers to pixel data element that does not have encapsulated pixel data";if(r<0)throw"dicomParser.readEncapsulatedPixelData: parameter 'frame' must be >= 0";return 0!==t.basicOffsetTable.length?W(e,t,r):_(e,t,0,t.fragments.length)}t.default={isStringVr:d,isPrivateTag:f,parsePN:a,parseTM:n,parseDA:o,explicitElementToString:l,explicitDataSetToJS:u,createJPEGBasicOffsetTable:p,parseDicomDataSetExplicit:q,parseDicomDataSetImplicit:T,readFixedString:b,alloc:k,version:L,bigEndianByteArrayParser:N,ByteStream:J,sharedCopy:j,DataSet:w,findAndSetUNElementLength:y,findEndOfEncapsulatedElement:g,findItemDelimitationItemAndSetElementLength:x,littleEndianByteArrayParser:M,parseDicom:V,readDicomElementExplicit:B,readDicomElementImplicit:A,readEncapsulatedImageFrame:W,readEncapsulatedPixelData:K,readEncapsulatedPixelDataFromFragments:_,readPart10Header:G,readSequenceItemsExplicit:I,readSequenceItemsImplicit:F,readSequenceItem:S,readTag:h,LEI:"1.2.840.10008.1.2",LEE:"1.2.840.10008.1.2.1"}}],i={},n.m=a,n.c=i,n.d=function(e,t,r){n.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},n.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},n.t=function(t,e){if(1&e&&(t=n(t)),8&e)return t;if(4&e&&"object"==typeof t&&t&&t.__esModule)return t;var r=Object.create(null);if(n.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:t}),2&e&&"string"!=typeof t)for(var a in t)n.d(r,a,function(e){return t[e]}.bind(null,a));return r},n.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return n.d(t,"a",t),t},n.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},n.p="",n(n.s=1);function n(e){if(i[e])return i[e].exports;var t=i[e]={i:e,l:!1,exports:{}};return a[e].call(t.exports,t,t.exports,n),t.l=!0,t.exports}var a,i});
@@ -286,6 +308,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
   <span class="lib" id="libStatus">No library open</span>
   <span class="grow"></span>
+  <button id="themeToggle" class="ghost" title="Toggle light / dark theme">☾</button>
   <button id="btnInstall" class="primary hidden" title="Install CaseBox as a desktop app">⬇ Install app</button>
   <button id="btnOpenLib" class="primary">Open library folder…</button>
 </header>
@@ -400,6 +423,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       <div class="fld"><label class="fl">Clinical history</label><textarea id="fHx" placeholder="Relevant clinical context"></textarea></div>
       <div class="fld"><label class="fl">Findings</label><textarea id="fFind" placeholder="Structured description of the findings"></textarea></div>
       <div class="fld"><label class="fl">Diagnosis</label><input id="fDx" placeholder="Main diagnosis"></div>
+      <div class="fld"><label class="fl">Histology / pathology</label><textarea id="fHisto" placeholder="Biopsy / resection histopathology · grade · molecular markers · MDT pathology outcome"></textarea></div>
       <div class="fld">
         <label class="fl">Differential</label>
         <div id="ddxList"></div>
@@ -495,6 +519,8 @@ function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&l
 function toast(msg,kind){ const t=document.createElement('div'); t.className='toast '+(kind||''); t.textContent=msg;
   document.body.appendChild(t); setTimeout(()=>t.remove(), kind==='bad'?5200:2600); }
 function fmtDate(iso){ try{ return new Date(iso).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }catch(_){ return iso; } }
+function fmtDicomDate(s){ if(!s||s.length<8) return s||''; const y=s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8);
+  const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]||''; return mo?`${d} ${mo} ${y}`:s; }
 function download(name,blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
 const todayISO=()=>new Date().toISOString().slice(0,10);
 function addDays(iso,n){ const d=new Date(iso); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
@@ -559,6 +585,7 @@ const Dicom={
       slope:first('x00281053',1), intercept:first('x00281052',0),
       wc:ds.string('x00281050')?first('x00281050',null):null, ww:ds.string('x00281051')?first('x00281051',null):null,
       modality:str('x00080060'), seriesDesc:str('x0008103e'), studyDesc:str('x00081030'),
+      studyUID:str('x0020000d'), studyDate:str('x00080020'),
       seriesUID:str('x0020000e'), seriesNumber:parseInt(ds.intString('x00200011')||'0',10)||0,
       instance:parseInt(ds.intString('x00200013')||'0',10)||0, sliceLoc:first('x00201041',NaN),
       pixelSpacing:ps, pixelOffset:pe?pe.dataOffset:null, pixelLength:pe?pe.length:0,
@@ -622,9 +649,18 @@ const Viewer={
     else { for(const p of this.panes) if(p.si>=this.series.length) p.si=0; }
     this.renderTabs(); this.renderAll(); },
   _group(metas){ this.all=this.all.concat(metas); const g=new Map();
-    for(const m of this.all){ const k=m.seriesUID||m.seriesDesc||('mod:'+(m.modality||'')+':'+(m.seriesNumber||0));
-      if(!g.has(k)) g.set(k,{uid:k,label:(m.seriesDesc||m.modality||'Series'),number:(m.seriesNumber||0),metas:[]}); g.get(k).metas.push(m); }
-    this.series=[...g.values()].sort((a,b)=>(a.number-b.number)||a.label.localeCompare(b.label));
+    for(const m of this.all){ const k=(m.studyUID||'st')+'|'+(m.seriesUID||m.seriesDesc||('mod:'+(m.modality||'')+':'+(m.seriesNumber||0)));
+      if(!g.has(k)) g.set(k,{uid:k, studyUID:m.studyUID||'', studyDate:m.studyDate||'', studyDesc:m.studyDesc||'', modality:m.modality||'', label:(m.seriesDesc||m.modality||'Series'), number:(m.seriesNumber||0), metas:[]}); g.get(k).metas.push(m); }
+    let series=[...g.values()];
+    /* group series into studies, order studies chronologically */
+    const studies=new Map();
+    for(const s of series){ const sk=s.studyUID||('nostudy:'+s.modality); if(!studies.has(sk)) studies.set(sk,{key:sk,date:s.studyDate||'',desc:s.studyDesc||'',mods:new Set()}); studies.get(sk).mods.add(s.modality); }
+    const studyArr=[...studies.values()].sort((a,b)=>{ const da=a.date||'99999999', db=b.date||'99999999'; return da!==db?(da<db?-1:1):a.key.localeCompare(b.key); });
+    const order=new Map(studyArr.map((st,i)=>[st.key,i]));
+    const labelByKey={}; for(const st of studyArr){ const mods=[...st.mods].filter(Boolean).join('/')||'Study'; labelByKey[st.key]=mods+(st.date?' · '+fmtDicomDate(st.date):''); }
+    for(const s of series){ s._studyKey=s.studyUID||('nostudy:'+s.modality); s._studyIdx=order.get(s._studyKey); s._studyLabel=labelByKey[s._studyKey]||s.modality||'Study'; }
+    series.sort((a,b)=>(a._studyIdx-b._studyIdx)||(a.number-b.number)||a.label.localeCompare(b.label));
+    this.series=series; this.studyCount=studyArr.length;
     for(const s of this.series){ s.metas.sort((a,b)=>(a.instance-b.instance)||((a.sliceLoc||0)-(b.sliceLoc||0)));
       s.slices=[]; for(const m of s.metas){ const f=m.frames||1; for(let i=0;i<f;i++) s.slices.push({meta:m,frame:i}); } }
     if(this.series.length) $('drop').classList.add('hidden'); },
@@ -647,9 +683,13 @@ const Viewer={
       <div class="overlay"><div class="ov-tl"></div><div class="ov-tr"></div><div class="ov-bl"></div><div class="ov-br"></div></div></div>`).join(''); },
   renderTabs(){ const bar=$('seriesBar'); if(this.series.length<1){ bar.classList.add('hidden'); bar.innerHTML=''; return; }
     this._makeThumbs(); bar.classList.remove('hidden');
-    bar.innerHTML=this.series.map((s,i)=>`<div class="sbtn ${this.ap&&this.ap.si===i?'on':''}" data-i="${i}" title="${esc(s.label)} (${s.slices.length})">
-      ${s.thumb?`<img src="${s.thumb}" alt="">`:`<div style="width:76px;height:58px;background:#000;border-radius:4px"></div>`}
-      <span>S${s.number||i+1} · ${esc(s.label)}</span></div>`).join('');
+    const groups=[]; for(let i=0;i<this.series.length;i++){ const s=this.series[i];
+      if(!groups.length||groups[groups.length-1].key!==s._studyKey) groups.push({key:s._studyKey,label:s._studyLabel,items:[]}); groups[groups.length-1].items.push(i); }
+    const multi=groups.length>1;
+    bar.innerHTML=groups.map(gr=>`<div class="studyblock${multi?' multi':''}"><div class="studyhdr" title="${esc(gr.label)}">${esc(gr.label)}</div><div class="studyrow">`+
+      gr.items.map(i=>{ const s=this.series[i]; return `<div class="sbtn ${this.ap&&this.ap.si===i?'on':''}" data-i="${i}" title="${esc(s.label)} (${s.slices.length})">
+        ${s.thumb?`<img src="${s.thumb}" alt="">`:`<div style="width:76px;height:58px;background:#000;border-radius:4px"></div>`}
+        <span>S${s.number||i+1} · ${esc(s.label)}</span></div>`; }).join('')+`</div></div>`).join('');
     bar.querySelectorAll('.sbtn').forEach(b=>b.addEventListener('click',()=>this.assignSeries(+b.dataset.i))); },
   assignSeries(si){ if(!this.ap) return; this.selAnn=null; this.ap.si=si; this.ap.index=0; this.ap.zoom=1; this.ap.px=0; this.ap.py=0;
     const wl=this._defaultWL(si); this.ap.wc=wl.wc; this.ap.ww=wl.ww; this.renderTabs(); this.renderPane(this.active); },
@@ -677,7 +717,7 @@ const Viewer={
   setOverlay(i){ const paneEl=$('panes').children[i]; if(!paneEl) return; const ov=paneEl.querySelector('.overlay'), p=this.panes[i], sl=this.slicesOf(p.si), q=c=>ov.querySelector(c);
     if(!sl.length){ ['.ov-tl','.ov-bl','.ov-br','.ov-tr'].forEach(c=>q(c).textContent=''); return; }
     const m=sl[p.index].meta, isKey=(p.si===this.key.si&&p.index===this.key.index);
-    q('.ov-tl').textContent=[m.modality||'',m.seriesDesc||''].filter(Boolean).join(' · ');
+    q('.ov-tl').textContent=[m.modality||'', m.studyDate?fmtDicomDate(m.studyDate):'', m.seriesDesc||''].filter(Boolean).join(' · ');
     q('.ov-bl').textContent=`S${p.si+1}/${this.series.length} · ${p.index+1}/${sl.length}`+((p.zoom||1)!==1?` · ${Math.round(p.zoom*100)}%`:'');
     q('.ov-br').textContent=`W ${Math.round(p.ww)} L ${Math.round(p.wc)}`;
     q('.ov-tr').textContent=isKey?'★ key':'';
@@ -857,14 +897,14 @@ function renderTags(){ const wrap=$('tagEdit'); wrap.querySelectorAll('.tagchip'
   tags.forEach((t,i)=>{ const c=document.createElement('span'); c.className='tagchip'; c.innerHTML=`${esc(t)} <b>✕</b>`;
     c.querySelector('b').addEventListener('click',()=>{ tags.splice(i,1); renderTags(); }); wrap.insertBefore(c,input); }); }
 function addTag(v){ v=v.trim(); if(v&&!tags.includes(v)){ tags.push(v); renderTags(); } }
-function resetForm(){ $('fTitle').value=''; $('iMod').selectedIndex=0; $('fHx').value=''; $('fFind').value=''; $('fDx').value=''; $('fTeach').value=''; $('fRef').value='';
+function resetForm(){ $('fTitle').value=''; $('iMod').selectedIndex=0; $('fHx').value=''; $('fFind').value=''; $('fDx').value=''; $('fHisto').value=''; $('fTeach').value=''; $('fRef').value='';
   ddx=[]; tags=[]; curOrgans=[]; curDifficulty=0; renderDdx(); renderTags(); paintOrgans(); paintDifficulty(); }
 function fillForm(c){ $('fTitle').value=c.title||''; $('iMod').value=c.modality||'CT'; $('fHx').value=c.clinicalHistory||''; $('fFind').value=c.findings||'';
-  $('fDx').value=c.diagnosis||''; $('fTeach').value=c.teachingPoints||''; $('fRef').value=c.references||'';
+  $('fDx').value=c.diagnosis||''; $('fHisto').value=c.histology||''; $('fTeach').value=c.teachingPoints||''; $('fRef').value=c.references||'';
   ddx=[...(c.differential||[])]; tags=[...(c.tags||[])]; curOrgans=c.organs?[...c.organs]:(c.organ?[c.organ]:[]); curDifficulty=c.difficulty||0;
   renderDdx(); renderTags(); paintOrgans(); paintDifficulty(); }
 function collectForm(){ return { title:$('fTitle').value.trim(), modality:$('iMod').value, organs:[...curOrgans],
-  clinicalHistory:$('fHx').value.trim(), findings:$('fFind').value.trim(), diagnosis:$('fDx').value.trim(),
+  clinicalHistory:$('fHx').value.trim(), findings:$('fFind').value.trim(), diagnosis:$('fDx').value.trim(), histology:$('fHisto').value.trim(),
   differential:ddx.map(s=>s.trim()).filter(Boolean), teachingPoints:$('fTeach').value.trim(), references:$('fRef').value.trim(),
   difficulty:curDifficulty, tags:[...tags] }; }
 
@@ -1019,6 +1059,7 @@ function revealQuiz(){ if(quizRevealed) return; quizRevealed=true; const c=state
   $('qRev').innerHTML=`<div class="qreveal">
     <div class="lbl">Diagnosis</div><div style="font-weight:600">${esc(c.diagnosis||'—')}</div>
     ${c.findings?`<div class="lbl">Findings</div><div>${esc(c.findings)}</div>`:''}
+    ${c.histology?`<div class="lbl">Histology</div><div>${esc(c.histology)}</div>`:''}
     ${(c.differential||[]).length?`<div class="lbl">Differential</div><div>${(c.differential).map(esc).join(', ')}</div>`:''}
     ${c.teachingPoints?`<div class="lbl">Teaching points</div><div>${esc(c.teachingPoints)}</div>`:''}
     <div class="lbl">How well did you recall it?</div>
@@ -1171,6 +1212,7 @@ async function reloadFollowup(){ await loadFollowup(); renderFollowup(); toast('
 /* ===== Wiring ===== */
 function wire(){
   $('btnOpenLib').addEventListener('click',pickLibrary);
+  $('themeToggle').addEventListener('click',()=>applyTheme(document.body.classList.contains('light')?'dark':'light'));
   /* btnInstall is wired in init() via beforeinstallprompt */
   $('btnNew').addEventListener('click',newCase);
   $('btnCsv').addEventListener('click',exportCSV);
@@ -1254,6 +1296,14 @@ function exportCSV(){ const H=['id','title','modality','organs','diagnosis','dif
   const q=s=>{ s=String(s??''); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
   const rows=state.cases.map(c=>H.map(h=>q(h==='tags'?(c.tags||[]).join('; '):h==='organs'?organsOf(c).join('; '):c[h])).join(',')); download('casebox-catalogue.csv',new Blob([H.join(',')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'})); }
 
+/* ===== Theme ===== */
+function applyTheme(t){ document.body.classList.toggle('light', t==='light');
+  $('themeToggle').textContent = t==='light'?'☀':'☾'; $('themeToggle').title = t==='light'?'Switch to dark theme':'Switch to light theme';
+  const meta=document.querySelector('meta[name=theme-color]'); if(meta) meta.content = t==='light'?'#6f4fd0':'#b69cff';
+  try{ localStorage.setItem('casebox-theme', t); }catch(_){}
+}
+function initTheme(){ let t='dark'; try{ t=localStorage.getItem('casebox-theme')||'dark'; }catch(_){} applyTheme(t); }
+
 /* ===== Init ===== */
 function init(){
   if(typeof dicomParser==='undefined'){ $('compatBanner').classList.remove('hidden'); $('compatBanner').textContent='Embedded DICOM reader failed to load. Re-download the file.'; }
@@ -1270,7 +1320,7 @@ function init(){
     const btn=$('btnInstall'); btn.classList.remove('hidden');
     btn.addEventListener('click',()=>{ e.prompt(); e.userChoice.then(()=>btn.classList.add('hidden')); },{once:true}); });
   window.addEventListener('appinstalled',()=>{ $('btnInstall').classList.add('hidden'); toast('CaseBox installed ✓','ok'); });
-  initForm(); wire();
+  initForm(); wire(); initTheme();
 }
 init();
 </script>
